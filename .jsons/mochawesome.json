@@ -5,9 +5,9 @@
     "passes": 6,
     "pending": 0,
     "failures": 0,
-    "start": "2026-12-23T16:59:46.450Z",
-    "end": "2026-12-23T16:59:47.915Z",
-    "duration": 1465,
+    "start": "2026-12-24T16:59:41.836Z",
+    "end": "2026-12-24T16:59:42.876Z",
+    "duration": 1040,
     "testsRegistered": 6,
     "passPercent": 100,
     "pendingPercent": 0,
@@ -18,7 +18,7 @@
   },
   "results": [
     {
-      "uuid": "6fe20cca-8b80-4930-9464-dbe015363084",
+      "uuid": "62c2445e-0027-4704-a9d5-6bd0a088f6d3",
       "title": "",
       "fullFile": "cypress/e2e/apiServerRest/apiServerRest.cy.js",
       "file": "cypress/e2e/apiServerRest/apiServerRest.cy.js",
@@ -27,7 +27,7 @@
       "tests": [],
       "suites": [
         {
-          "uuid": "35f25ba6-18bb-491c-bc49-46256d27d3be",
+          "uuid": "c7048d32-fc84-4383-94b2-cc5b55109a9f",
           "title": "API Tests - /produtos Endpoint",
           "fullFile": "",
           "file": "",
@@ -36,7 +36,7 @@
           "tests": [],
           "suites": [
             {
-              "uuid": "df3a5e4f-e7fa-410a-817e-316882987a49",
+              "uuid": "355774b7-4581-4410-a385-d8fddf18a1b7",
               "title": "GET /produtos",
               "fullFile": "",
               "file": "",
@@ -47,7 +47,7 @@
                   "title": "should list all registered products",
                   "fullTitle": "API Tests - /produtos Endpoint GET /produtos should list all registered products",
                   "timedOut": null,
-                  "duration": 527,
+                  "duration": 315,
                   "state": "passed",
                   "speed": "fast",
                   "pass": true,
@@ -56,26 +56,26 @@
                   "context": "{\n  \"title\": \"cypress-mochawesome-reporter-videos-passed\",\n  \"value\": \"cypress/e2e/apiServerRest/apiServerRest.cy.js\"\n}",
                   "code": "cy.request({\n  method: 'GET',\n  url: `${Cypress.env('api_url')}/produtos`\n}).then(response => {\n  // Response Assertions\n  expect(response.status).to.eq(200);\n  expect(response.body).to.have.property('quantidade');\n  expect(response.body.produtos).to.be.an('array');\n  expect(response.body.produtos).to.have.length.greaterThan(0);\n  // Product Assertions\n  const firstProduct = response.body.produtos[0];\n  expect(firstProduct).to.have.all.keys('nome', 'preco', 'descricao', 'quantidade', '_id');\n  // Saves a product ID to use in further tests\n  createdProductId = firstProduct._id;\n});",
                   "err": {},
-                  "uuid": "128590f2-f273-49db-b370-1d26c85d54c7",
-                  "parentUUID": "df3a5e4f-e7fa-410a-817e-316882987a49",
+                  "uuid": "01427da0-3e2c-452a-8252-72a64e5890ca",
+                  "parentUUID": "355774b7-4581-4410-a385-d8fddf18a1b7",
                   "isHook": false,
                   "skipped": false
                 }
               ],
               "suites": [],
               "passes": [
-                "128590f2-f273-49db-b370-1d26c85d54c7"
+                "01427da0-3e2c-452a-8252-72a64e5890ca"
               ],
               "failures": [],
               "pending": [],
               "skipped": [],
-              "duration": 527,
+              "duration": 315,
               "root": false,
               "rootEmpty": false,
               "_timeout": 2000
             },
             {
-              "uuid": "d10aa1d9-fc37-47d5-bb5c-c1c8c860b75c",
+              "uuid": "92727ef0-45f7-40b9-b729-099db42c4049",
               "title": "GET /produtos/{_id}",
               "fullFile": "",
               "file": "",
@@ -86,7 +86,7 @@
                   "title": "should find a specific product by its ID",
                   "fullTitle": "API Tests - /produtos Endpoint GET /produtos/{_id} should find a specific product by its ID",
                   "timedOut": null,
-                  "duration": 94,
+                  "duration": 75,
                   "state": "passed",
                   "speed": "fast",
                   "pass": true,
@@ -95,8 +95,8 @@
                   "context": "{\n  \"title\": \"cypress-mochawesome-reporter-videos-passed\",\n  \"value\": \"cypress/e2e/apiServerRest/apiServerRest.cy.js\"\n}",
                   "code": "// This test uses the product ID obtained from the previous test.\nexpect(createdProductId, 'Product ID should be available').to.not.be.undefined;\ncy.request({\n  method: 'GET',\n  url: `${Cypress.env('api_url')}/produtos/${createdProductId}`\n}).then(response => {\n  // Response Assertions\n  expect(response.status).to.eq(200);\n  expect(response.body._id).to.eq(createdProductId);\n  expect(response.body).to.have.all.keys('nome', 'preco', 'descricao', 'quantidade', '_id');\n});",
                   "err": {},
-                  "uuid": "f0d2673d-22af-42df-b726-0ff6ce957a04",
-                  "parentUUID": "d10aa1d9-fc37-47d5-bb5c-c1c8c860b75c",
+                  "uuid": "bd006290-4bb6-4e17-88d9-aff2f3e0c7b6",
+                  "parentUUID": "92727ef0-45f7-40b9-b729-099db42c4049",
                   "isHook": false,
                   "skipped": false
                 },
@@ -104,7 +104,7 @@
                   "title": "should return 400 for an invalid ID format",
                   "fullTitle": "API Tests - /produtos Endpoint GET /produtos/{_id} should return 400 for an invalid ID format",
                   "timedOut": null,
-                  "duration": 86,
+                  "duration": 73,
                   "state": "passed",
                   "speed": "fast",
                   "pass": true,
@@ -113,27 +113,27 @@
                   "context": "{\n  \"title\": \"cypress-mochawesome-reporter-videos-passed\",\n  \"value\": \"cypress/e2e/apiServerRest/apiServerRest.cy.js\"\n}",
                   "code": "cy.request({\n  method: 'GET',\n  url: `${Cypress.env('api_url')}/produtos/ID_INVALIDO`,\n  failOnStatusCode: false\n}).then(response => {\n  // Response Assertions\n  expect(response.status).to.eq(400);\n  expect(response.body.id).to.eq('id deve ter exatamente 16 caracteres alfanuméricos');\n});",
                   "err": {},
-                  "uuid": "20841ffa-53e8-4b21-86e6-525daf2eb1ae",
-                  "parentUUID": "d10aa1d9-fc37-47d5-bb5c-c1c8c860b75c",
+                  "uuid": "1620d9b8-5789-40ea-baf1-249e85a66293",
+                  "parentUUID": "92727ef0-45f7-40b9-b729-099db42c4049",
                   "isHook": false,
                   "skipped": false
                 }
               ],
               "suites": [],
               "passes": [
-                "f0d2673d-22af-42df-b726-0ff6ce957a04",
-                "20841ffa-53e8-4b21-86e6-525daf2eb1ae"
+                "bd006290-4bb6-4e17-88d9-aff2f3e0c7b6",
+                "1620d9b8-5789-40ea-baf1-249e85a66293"
               ],
               "failures": [],
               "pending": [],
               "skipped": [],
-              "duration": 180,
+              "duration": 148,
               "root": false,
               "rootEmpty": false,
               "_timeout": 2000
             },
             {
-              "uuid": "0849dcb2-49e0-4634-81fa-7ffde8284626",
+              "uuid": "cc9a7cae-4ee4-4985-8b5a-d375000bc675",
               "title": "DELETE /produtos/{_id}",
               "fullFile": "",
               "file": "",
@@ -144,7 +144,7 @@
                   "title": "should successfully delete a product",
                   "fullTitle": "API Tests - /produtos Endpoint DELETE /produtos/{_id} should successfully delete a product",
                   "timedOut": null,
-                  "duration": 173,
+                  "duration": 127,
                   "state": "passed",
                   "speed": "fast",
                   "pass": true,
@@ -153,8 +153,8 @@
                   "context": "{\n  \"title\": \"cypress-mochawesome-reporter-videos-passed\",\n  \"value\": \"cypress/e2e/apiServerRest/apiServerRest.cy.js\"\n}",
                   "code": "// This test uses the created product ID to perform deletion via API\ncy.request({\n  method: 'DELETE',\n  url: `${Cypress.env('api_url')}/produtos/${productIdToDelete}`,\n  headers: {\n    authorization: adminToken // Use the token to authorize deletion\n  }\n}).then(response => {\n  // Response Assertions\n  expect(response.status).to.eq(200);\n  expect(response.body.message).to.eq('Registro excluído com sucesso');\n});",
                   "err": {},
-                  "uuid": "ac0dcb23-f523-4d55-9cb1-82eaa22efa02",
-                  "parentUUID": "0849dcb2-49e0-4634-81fa-7ffde8284626",
+                  "uuid": "633a37c0-49e2-4f11-a12a-c84841a3bf37",
+                  "parentUUID": "cc9a7cae-4ee4-4985-8b5a-d375000bc675",
                   "isHook": false,
                   "skipped": false
                 },
@@ -162,7 +162,7 @@
                   "title": "should fail to delete a product without authorization",
                   "fullTitle": "API Tests - /produtos Endpoint DELETE /produtos/{_id} should fail to delete a product without authorization",
                   "timedOut": null,
-                  "duration": 167,
+                  "duration": 119,
                   "state": "passed",
                   "speed": "fast",
                   "pass": true,
@@ -171,8 +171,8 @@
                   "context": "{\n  \"title\": \"cypress-mochawesome-reporter-videos-passed\",\n  \"value\": \"cypress/e2e/apiServerRest/apiServerRest.cy.js\"\n}",
                   "code": "// This test validates that a deletion without permission fails.\ncy.request({\n  method: 'DELETE',\n  url: `${Cypress.env('api_url')}/produtos/${productIdToDelete}`,\n  failOnStatusCode: false // \n}).then(response => {\n  // Asserções da Resposta\n  expect(response.status).to.eq(401);\n  expect(response.body.message).to.contain('Token de acesso ausente');\n});",
                   "err": {},
-                  "uuid": "a6f08ee7-3c93-4497-889f-e29e2666b730",
-                  "parentUUID": "0849dcb2-49e0-4634-81fa-7ffde8284626",
+                  "uuid": "64fd22b2-4bd5-451a-af6c-aef93f7e4a9a",
+                  "parentUUID": "cc9a7cae-4ee4-4985-8b5a-d375000bc675",
                   "isHook": false,
                   "skipped": false
                 },
@@ -180,7 +180,7 @@
                   "title": "should fail to delete a product with a common user token",
                   "fullTitle": "API Tests - /produtos Endpoint DELETE /produtos/{_id} should fail to delete a product with a common user token",
                   "timedOut": null,
-                  "duration": 329,
+                  "duration": 227,
                   "state": "passed",
                   "speed": "fast",
                   "pass": true,
@@ -189,22 +189,22 @@
                   "context": "{\n  \"title\": \"cypress-mochawesome-reporter-videos-passed\",\n  \"value\": \"cypress/e2e/apiServerRest/apiServerRest.cy.js\"\n}",
                   "code": "// Create a regular user to prove he can't delete\ncy.registerUserIfNeeded(userCommon, 'false').then(() => {\n  // Register the common user\n  cy.request({\n    method: 'POST',\n    url: `${Cypress.env('api_url')}/login`,\n    body: {\n      \"email\": userCommon.email,\n      \"password\": userCommon.password\n    }\n  }).then(loginResponse => {\n    expect(loginResponse.status).to.eq(200);\n    commonUserToken = loginResponse.body.authorization; // Save token\n    // Attempts to delete the product with the common token\n    cy.request({\n      method: 'DELETE',\n      url: `${Cypress.env('api_url')}/produtos/${productIdToDelete}`,\n      headers: {\n        authorization: commonUserToken // Use the common token\n      },\n      failOnStatusCode: false\n    }).then(deleteResponse => {\n      expect(deleteResponse.status).to.eq(403);\n      expect(deleteResponse.body.message).to.eq('Rota exclusiva para administradores');\n    });\n  });\n});",
                   "err": {},
-                  "uuid": "205ee374-922c-4339-8a75-72005d3762f0",
-                  "parentUUID": "0849dcb2-49e0-4634-81fa-7ffde8284626",
+                  "uuid": "225bda85-50ea-494a-87d9-e66522ef790c",
+                  "parentUUID": "cc9a7cae-4ee4-4985-8b5a-d375000bc675",
                   "isHook": false,
                   "skipped": false
                 }
               ],
               "suites": [],
               "passes": [
-                "ac0dcb23-f523-4d55-9cb1-82eaa22efa02",
-                "a6f08ee7-3c93-4497-889f-e29e2666b730",
-                "205ee374-922c-4339-8a75-72005d3762f0"
+                "633a37c0-49e2-4f11-a12a-c84841a3bf37",
+                "64fd22b2-4bd5-451a-af6c-aef93f7e4a9a",
+                "225bda85-50ea-494a-87d9-e66522ef790c"
               ],
               "failures": [],
               "pending": [],
               "skipped": [],
-              "duration": 669,
+              "duration": 473,
               "root": false,
               "rootEmpty": false,
               "_timeout": 2000
